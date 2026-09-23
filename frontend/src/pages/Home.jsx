@@ -98,7 +98,32 @@ const Home = () => {
   const [featuredPlaces, setFeaturedPlaces] = useState([]);
   const [loadingFeatured, setLoadingFeatured] = useState(true);
   const [attractionPage, setAttractionPage] = useState(0);
-  const itemsPerPage = 4;
+  const [itemsPerPage, setItemsPerPage] = useState(() => {
+    if (typeof window === 'undefined') return 4;
+    if (window.innerWidth < 640) return 1;
+    if (window.innerWidth < 1024) return 2;
+    return 4;
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      let nextItems = 4;
+      if (window.innerWidth < 640) nextItems = 1;
+      else if (window.innerWidth < 1024) nextItems = 2;
+      else nextItems = 4;
+
+      setItemsPerPage((prev) => {
+        if (prev !== nextItems) {
+          setAttractionPage(0);
+          return nextItems;
+        }
+        return prev;
+      });
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const loadFeatured = async () => {
@@ -463,15 +488,15 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Dynamic Attractions Grid / Skeletons — 5 big cards per slide */}
+          {/* Dynamic Attractions Grid / Skeletons — 1 card on mobile, 2 on tablet, 4 on desktop */}
           {loadingFeatured ? (
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-              {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="h-[60vh] min-h-[420px] rounded-2xl shimmer-loading border border-slate-200" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 max-w-md sm:max-w-none mx-auto w-full">
+              {[1, 2, 3, 4].slice(0, itemsPerPage).map((n) => (
+                <div key={n} className="h-[58vh] min-h-[460px] sm:h-[60vh] sm:min-h-[420px] rounded-2xl shimmer-loading border border-slate-200" />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 max-w-md sm:max-w-none mx-auto w-full">
               {currentAttractions.map((place) => {
                 const imgUrl = 
                   place?.primary_image?.image_url || 
@@ -487,7 +512,7 @@ const Home = () => {
                   <Link
                     key={place.id || place.slug}
                     to={`/places/${place.slug}`}
-                    className="group relative h-[60vh] min-h-[420px] rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between p-5 sm:p-6 text-white bg-slate-900 cursor-pointer"
+                    className="group relative h-[58vh] min-h-[460px] sm:h-[60vh] sm:min-h-[420px] rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between p-6 text-white bg-slate-900 cursor-pointer w-full"
                   >
                     <img
                       src={imgUrl}
@@ -521,11 +546,11 @@ const Home = () => {
                         <span className="truncate">{locationLabel}</span>
                       </p>
 
-                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors line-clamp-1">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors line-clamp-1">
                         {place.name}
                       </h3>
 
-                      <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed hidden sm:block">
+                      <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
                         {place.description}
                       </p>
 

@@ -185,56 +185,19 @@ Clean brand footer featuring directory links, thematic exploration categories, t
 
 ## 🗄️ Database Architecture & Schema
 
-```mermaid
-erDiagram
-    STATE ||--o{ CITY : "contains"
-    STATE ||--o{ TOURIST_PLACE : "contains"
-    CITY ||--o{ TOURIST_PLACE : "locates"
-    CATEGORY ||--o{ TOURIST_PLACE : "categorizes"
-    TOURIST_PLACE ||--o{ PLACE_IMAGE : "has"
+<div align="center">
+  <img src="screenshots/ERD For Travel Bharat.png" alt="TravelBharat Entity Relationship Diagram (ERD)" width="850" />
+</div>
 
-    STATE {
-        int id PK
-        string name
-        string slug
-        string capital
-        boolean is_union_territory
-        string image_url
-    }
+<br/>
 
-    CITY {
-        int id PK
-        string name
-        string slug
-        int state_id FK
-    }
-
-    CATEGORY {
-        int id PK
-        string name
-        string slug
-    }
-
-    TOURIST_PLACE {
-        int id PK
-        string name
-        string slug
-        int state_id FK
-        int city_id FK
-        string best_time_to_visit
-        string entry_fee
-        string timings
-        boolean is_featured
-        boolean is_verified
-    }
-
-    PLACE_IMAGE {
-        int id PK
-        int place_id FK
-        string image_url
-        boolean is_primary
-    }
-```
+| Entity | Primary Key | Foreign Keys / Relations | Key Attributes |
+| :--- | :--- | :--- | :--- |
+| **`State`** | `id` | `1:N` with `City`, `1:N` with `TouristPlace` | `name`, `slug`, `capital`, `is_union_territory`, `description`, `image_url` |
+| **`City`** | `id` | `N:1` with `State`, `1:N` with `TouristPlace` | `name`, `slug`, `state_id` |
+| **`Category`** | `id` | `M:N` with `TouristPlace` | `name`, `slug`, `description` |
+| **`TouristPlace`** | `id` | `N:1` with `State`, `N:1` with `City`, `M:N` with `Category` | `name`, `slug`, `description`, `best_time_to_visit`, `entry_fee`, `timings`, `is_featured`, `is_verified` |
+| **`PlaceImage`** | `id` | `N:1` with `TouristPlace` | `image_url`, `caption`, `is_primary`, `order` |
 
 ---
 
