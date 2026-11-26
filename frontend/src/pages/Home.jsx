@@ -16,7 +16,7 @@ const Home = () => {
     {
       name: "Jaipur",
       subtitle: "Royal Hill Forts & The Pink City Heritage",
-      image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=2000&q=80",
+      image: "https://us1.discourse-cdn.com/flex021/uploads/goniyo/original/3X/2/f/2f46e39414bcf3f195baede483140a88716c78c9.jpeg",
       link: "/cities/jaipur"
     },
     {
