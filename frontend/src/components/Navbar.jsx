@@ -4,7 +4,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   Search, Globe, Heart, Menu, X, ChevronDown, 
   Sparkles, ArrowRight, MapPin, Compass, Layers, 
-  ChevronRight, Bookmark
+  ChevronRight, Bookmark, User
 } from 'lucide-react';
 import { useFavorites } from '../context/FavoritesContext';
 
@@ -451,14 +451,26 @@ const Navbar = () => {
 
             </div>
 
-            {/* Bottom Tagline */}
-            <div className="pt-6 border-t border-neutral-800 text-center space-y-1">
-              <p className="text-xs font-serif italic text-neutral-400">
-                Atithi Devo Bhava
-              </p>
-              <p className="text-[10px] text-neutral-600">
-                TravelBharat Tourist Discovery Portal
-              </p>
+            {/* Bottom Tagline & About Developer Trigger */}
+            <div className="pt-5 border-t border-neutral-800 flex items-center justify-between gap-3">
+              <div className="text-left space-y-0.5">
+                <p className="text-xs font-serif italic text-neutral-300">
+                  Atithi Devo Bhava
+                </p>
+                <p className="text-[10px] text-neutral-500">
+                  TravelBharat Tourist Discovery Portal
+                </p>
+              </div>
+
+              <Link
+                to="/developer"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-900 hover:bg-red-600 text-neutral-300 hover:text-white border border-neutral-800 hover:border-red-500 text-[11px] font-bold transition-all shadow-md group shrink-0"
+                title="About Developer"
+              >
+                <User className="w-3.5 h-3.5 text-red-500 group-hover:text-white transition-colors" />
+                <span>About Me</span>
+              </Link>
             </div>
 
           </div>

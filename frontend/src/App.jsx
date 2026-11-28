@@ -15,6 +15,7 @@ import PlaceDetail from './pages/PlaceDetail';
 import Categories from './pages/Categories';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import Developer from './pages/Developer';
 
 const AppContent = () => {
   const location = useLocation();
@@ -35,6 +36,8 @@ const AppContent = () => {
           <Route path="/places" element={<Places />} />
           <Route path="/places/:slug" element={<PlaceDetail />} />
           <Route path="/categories" element={<Categories />} />
+          <Route path="/developer" element={<Developer />} />
+          <Route path="/about-developer" element={<Developer />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin" element={<AdminDashboard />} />
